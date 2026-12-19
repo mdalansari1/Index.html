@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Brain — Private Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --surface-hover: #f8f9fb;
+      --border: #e4e7ec;
+      --border-strong: #cfd5df;
+      --text: #0f172a;
+      --text-muted: #526071;
+      --text-soft: #7c8a9d;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-bg: #ecfdf5;
+      --good-border: #a7f3d0;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --flag: #7c3aed;
+      --flag-bg: #f5f3ff;
+      --flag-border: #ddd6fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px -16px rgba(15, 23, 42, 0.22);
+    }
+
+    html.dark {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-subtle: #1a2130;
+      --surface-hover: #161d2b;
+      --border: #232c3d;
+      --border-strong: #323e54;
+      --text: #f1f5f9;
+      --text-muted: #9aa7b8;
+      --text-soft: #6c7b90;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --good: #34d399;
+      --good-bg: rgba(16, 185, 129, 0.14);
+      --good-border: rgba(16, 185, 129, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --flag: #a78bfa;
+      --flag-bg: rgba(139, 92, 246, 0.14);
+      --flag-border: rgba(139, 92, 246, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 80ms ease, opacity 140ms ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-good {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+      color: var(--good);
+    }
+    .btn-good:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .input::placeholder { color: var(--text-soft); }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .status-pending { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
+    .status-approved { color: var(--good); background: var(--good-bg); border-color: var(--good-border); }
+    .status-rejected { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+    .status-revoked { color: var(--text-muted); background: var(--surface-subtle); border-color: var(--border-strong); }
+    .status-flagged_shared { color: var(--flag); background: var(--flag-bg); border-color: var(--flag-border); }
+
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+      scrollbar-width: none;
+    }
+    .seg-bar::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .seg-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .seg-btn.active .seg-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 23, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      animation: fadeIn 140ms ease;
+    }
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 160ms ease;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+    .toast {
+      background: var(--text);
+      color: var(--surface);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: slideUp 160ms ease;
+    }
+    .toast-good { background: #065f46; color: #ecfdf5; }
+    .toast-error { background: #991b1b; color: #fef2f2; }
+
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .order-row {
+      transition: background 120ms ease;
+      cursor: pointer;
+    }
+    .order-row:hover { background: var(--surface-hover); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.8s linear infinite; }
+
+    pre.sql-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 300px;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast-root" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_API_BASE = 'https://ep-summer-frost-bd6bnecm.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1';
+      const DEFAULT_AUTH_URL = 'https://ep-summer-frost-bd6bnecm.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth';
+      const STORAGE_KEY_API = 'sb_admin_api_base_v1';
+      const STORAGE_KEY_PASS = 'sb_admin_passkey_v1';
+      const STORAGE_KEY_THEME = 'sb_admin_theme_v1';
+      const STORAGE_KEY_REMEMBER = 'sb_admin_remember_v1';
+      const STORAGE_KEY_BEARER = 'sb_admin_bearer_jwt_v1';
+
+      const SQL_MIGRATION = `-- ============================================================================
+-- Second Brain — Private Admin RPC Migration (100% Pure Neon, ZERO Vercel)
+-- Adds secure passkey-gated admin RPCs for second-brain-admin.html
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS sb_admin_config (
+  id         TEXT PRIMARY KEY,
+  key_hash   TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE sb_admin_config ENABLE ROW LEVEL SECURITY;
+
+CREATE OR REPLACE FUNCTION sb_internal_verify_admin(p_admin_key TEXT)
+RETURNS BOOLEAN LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_expected TEXT;
+BEGIN
+  IF COALESCE(TRIM(p_admin_key), '') = '' THEN RETURN FALSE; END IF;
+  SELECT key_hash INTO v_expected FROM sb_admin_config WHERE id = 'primary' LIMIT 1;
+  IF v_expected IS NULL THEN RETURN FALSE; END IF;
+  RETURN encode(digest(p_admin_key, 'sha256'), 'hex') = v_expected;
+END;
+$$;
+REVOKE ALL ON FUNCTION sb_internal_verify_admin(TEXT) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION sb_admin_list_orders(
+  p_admin_key TEXT,
+  p_status    TEXT DEFAULT NULL,
+  p_search    TEXT DEFAULT NULL
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_orders JSONB;
+  v_stats  JSONB;
+  v_q      TEXT := NULLIF(LOWER(TRIM(COALESCE(p_search, ''))), '');
+  v_st     TEXT := NULLIF(LOWER(TRIM(COALESCE(p_status, ''))), '');
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Invalid admin passkey.');
+  END IF;
+
+  SELECT jsonb_build_object(
+    'total',          COUNT(*),
+    'pending',        COUNT(*) FILTER (WHERE status = 'pending'),
+    'approved',       COUNT(*) FILTER (WHERE status = 'approved'),
+    'flagged_shared', COUNT(*) FILTER (WHERE status = 'flagged_shared'),
+    'rejected',       COUNT(*) FILTER (WHERE status = 'rejected'),
+    'revoked',        COUNT(*) FILTER (WHERE status = 'revoked'),
+    'activeDevices',  (SELECT COUNT(*) FROM sb_devices WHERE status = 'active')
+  ) INTO v_stats FROM sb_orders;
+
+  SELECT COALESCE(jsonb_agg(row_data ORDER BY created_at DESC), '[]'::jsonb)
+  INTO v_orders
+  FROM (
+    SELECT o.created_at,
+      jsonb_build_object(
+        'id',                o.id,
+        'orderNumber',       o.order_number,
+        'buyerEmail',        COALESCE(o.buyer_email, ''),
+        'maxDevices',        o.max_devices,
+        'status',            o.status,
+        'flagReason',        o.flag_reason,
+        'approvedAt',        o.approved_at,
+        'createdAt',         o.created_at,
+        'updatedAt',         o.updated_at,
+        'activeDevices',     (SELECT COUNT(*) FROM sb_devices d WHERE d.order_id = o.id AND d.status = 'active'),
+        'workspaceRevision', (SELECT MAX(w.revision) FROM sb_workspaces w WHERE w.order_id = o.id),
+        'lastSyncedAt',      (SELECT MAX(d.last_sync_at) FROM sb_devices d WHERE d.order_id = o.id),
+        'devices',           COALESCE((
+          SELECT jsonb_agg(jsonb_build_object(
+            'id', d.id, 'deviceName', d.device_name, 'platform', d.platform,
+            'timezone', d.timezone, 'status', d.status,
+            'lastSyncAt', d.last_sync_at, 'createdAt', d.created_at
+          ) ORDER BY d.last_sync_at DESC)
+          FROM sb_devices d WHERE d.order_id = o.id
+        ), '[]'::jsonb)
+      ) AS row_data
+    FROM sb_orders o
+    WHERE (v_st IS NULL OR v_st = 'all' OR o.status = v_st)
+      AND (v_q IS NULL
+        OR LOWER(o.order_number) LIKE '%' || v_q || '%'
+        OR LOWER(COALESCE(o.buyer_email, '')) LIKE '%' || v_q || '%'
+        OR LOWER(COALESCE(o.flag_reason, '')) LIKE '%' || v_q || '%'
+        OR EXISTS (SELECT 1 FROM sb_devices d WHERE d.order_id = o.id AND (
+          LOWER(d.device_name) LIKE '%' || v_q || '%'
+          OR LOWER(d.platform) LIKE '%' || v_q || '%'
+          OR LOWER(d.timezone) LIKE '%' || v_q || '%')))
+    LIMIT 250
+  ) sub;
+
+  RETURN jsonb_build_object('ok', true, 'stats', v_stats, 'orders', v_orders);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION sb_admin_update_order(
+  p_admin_key    TEXT,
+  p_order_number TEXT,
+  p_action       TEXT,
+  p_max_devices  INTEGER DEFAULT NULL,
+  p_reason       TEXT    DEFAULT NULL
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_ord_num  TEXT := UPPER(REGEXP_REPLACE(TRIM(COALESCE(p_order_number, '')), '^#', ''));
+  v_act      TEXT := LOWER(TRIM(COALESCE(p_action, '')));
+  v_next     TEXT;
+  v_order_id TEXT;
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Invalid admin passkey.');
+  END IF;
+  v_next := CASE v_act
+    WHEN 'approve' THEN 'approved' WHEN 'approved' THEN 'approved'
+    WHEN 'reject' THEN 'rejected' WHEN 'rejected' THEN 'rejected' WHEN 'deny' THEN 'rejected'
+    WHEN 'revoke' THEN 'revoked' WHEN 'revoked' THEN 'revoked'
+    WHEN 'flag' THEN 'flagged_shared' WHEN 'flag_shared' THEN 'flagged_shared' WHEN 'flagged_shared' THEN 'flagged_shared'
+    WHEN 'pending' THEN 'pending' ELSE NULL END;
+  IF v_next IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'Unsupported action.'); END IF;
+
+  UPDATE sb_orders SET
+    status      = v_next,
+    max_devices = COALESCE(CASE WHEN p_max_devices IS NULL THEN NULL ELSE GREATEST(1, LEAST(20, p_max_devices)) END, max_devices),
+    flag_reason = CASE WHEN v_next = 'approved' THEN NULLIF(TRIM(COALESCE(p_reason, '')), '')
+                       ELSE COALESCE(NULLIF(TRIM(COALESCE(p_reason, '')), ''), 'Set to ' || v_next || ' by shop owner.') END,
+    approved_at = CASE WHEN v_next = 'approved' THEN COALESCE(approved_at, NOW()) ELSE approved_at END,
+    updated_at  = NOW()
+  WHERE order_number = v_ord_num RETURNING id INTO v_order_id;
+
+  IF v_order_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'Order not found.'); END IF;
+  IF v_next IN ('rejected', 'revoked', 'flagged_shared') THEN
+    UPDATE sb_devices SET token_hash = NULL WHERE order_id = v_order_id;
+  END IF;
+  RETURN jsonb_build_object('ok', true, 'orderNumber', v_ord_num, 'status', v_next);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION sb_admin_add_order(
+  p_admin_key TEXT, p_order_number TEXT, p_buyer_email TEXT DEFAULT '',
+  p_max_devices INTEGER DEFAULT 3, p_status TEXT DEFAULT 'approved', p_reason TEXT DEFAULT NULL
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_ord_num TEXT := UPPER(REGEXP_REPLACE(TRIM(COALESCE(p_order_number, '')), '^#', ''));
+  v_status  TEXT := CASE WHEN LOWER(TRIM(COALESCE(p_status, 'approved'))) IN ('pending','approved','rejected','flagged_shared','revoked')
+                         THEN LOWER(TRIM(COALESCE(p_status, 'approved'))) ELSE 'approved' END;
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Invalid admin passkey.');
+  END IF;
+  IF LENGTH(v_ord_num) < 4 THEN RETURN jsonb_build_object('ok', false, 'error', 'Enter a valid order number.'); END IF;
+  INSERT INTO sb_orders (id, order_number, buyer_email, max_devices, status, flag_reason, approved_at)
+  VALUES ('ord_' || encode(gen_random_bytes(8), 'hex'), v_ord_num, LEFT(TRIM(COALESCE(p_buyer_email, '')), 120),
+    GREATEST(1, LEAST(20, COALESCE(p_max_devices, 3))), v_status, NULLIF(TRIM(COALESCE(p_reason, '')), ''),
+    CASE WHEN v_status = 'approved' THEN NOW() ELSE NULL END)
+  ON CONFLICT (order_number) DO UPDATE SET
+    buyer_email = CASE WHEN EXCLUDED.buyer_email <> '' THEN EXCLUDED.buyer_email ELSE sb_orders.buyer_email END,
+    max_devices = EXCLUDED.max_devices, status = EXCLUDED.status, flag_reason = EXCLUDED.flag_reason,
+    approved_at = CASE WHEN EXCLUDED.status = 'approved' THEN COALESCE(sb_orders.approved_at, NOW()) ELSE sb_orders.approved_at END,
+    updated_at  = NOW();
+  RETURN jsonb_build_object('ok', true, 'orderNumber', v_ord_num, 'status', v_status);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION sb_admin_revoke_device(
+  p_admin_key TEXT, p_device_id TEXT, p_restore BOOLEAN DEFAULT FALSE
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_updated TEXT;
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Invalid admin passkey.');
+  END IF;
+  IF p_restore THEN
+    UPDATE sb_devices SET status = 'active' WHERE id = p_device_id RETURNING id INTO v_updated;
+  ELSE
+    UPDATE sb_devices SET status = 'revoked', token_hash = NULL WHERE id = p_device_id RETURNING id INTO v_updated;
+  END IF;
+  IF v_updated IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'Device not found.'); END IF;
+  RETURN jsonb_build_object('ok', true, 'deviceId', v_updated, 'status', CASE WHEN p_restore THEN 'active' ELSE 'revoked' END);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION sb_admin_delete_order(
+  p_admin_key TEXT, p_order_number TEXT
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_ord_num TEXT := UPPER(REGEXP_REPLACE(TRIM(COALESCE(p_order_number, '')), '^#', ''));
+  v_deleted TEXT;
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Invalid admin passkey.');
+  END IF;
+  DELETE FROM sb_orders WHERE order_number = v_ord_num RETURNING id INTO v_deleted;
+  IF v_deleted IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'Order not found.'); END IF;
+  RETURN jsonb_build_object('ok', true, 'orderNumber', v_ord_num, 'deleted', true);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION sb_admin_change_key(
+  p_admin_key TEXT, p_new_key TEXT
+) RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NOT sb_internal_verify_admin(p_admin_key) THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Current admin passkey is invalid.');
+  END IF;
+  IF LENGTH(COALESCE(p_new_key, '')) < 8 THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'New passkey must be at least 8 characters.');
+  END IF;
+  INSERT INTO sb_admin_config (id, key_hash, updated_at)
+  VALUES ('primary', encode(digest(p_new_key, 'sha256'), 'hex'), NOW())
+  ON CONFLICT (id) DO UPDATE SET key_hash = EXCLUDED.key_hash, updated_at = NOW();
+  RETURN jsonb_build_object('ok', true, 'message', 'Admin passkey updated.');
+END;
+$$;
+
+-- One-time passkey setup (uncomment, replace YOUR_STRONG_PASSKEY_HERE, and Run):
+-- INSERT INTO sb_admin_config (id, key_hash, updated_at)
+-- VALUES ('primary', encode(digest('YOUR_STRONG_PASSKEY_HERE', 'sha256'), 'hex'), NOW())
+-- ON CONFLICT (id) DO NOTHING;`;
+
+      function safeGet(key, fallback) {
+        try { const v = window.localStorage.getItem(key); return v !== null ? v : fallback; }
+        catch (_) { return fallback; }
+      }
+      function safeSet(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (_) {}
+      }
+      function safeRemove(key) {
+        try { window.localStorage.removeItem(key); } catch (_) {}
+      }
+
+      function createDemoOrders() {
+        const now = Date.now();
+        const hr = 3600 * 1000;
+        return [
+          {
+            id: 'ord_demo_01',
+            orderNumber: '3849201456',
+            buyerEmail: 'maya.lin@example.com',
+            maxDevices: 3,
+            status: 'pending',
+            flagReason: null,
+            approvedAt: null,
+            createdAt: new Date(now - 0.6 * hr).toISOString(),
+            updatedAt: new Date(now - 0.6 * hr).toISOString(),
+            activeDevices: 1,
+            workspaceRevision: null,
+            lastSyncedAt: new Date(now - 0.6 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d1', deviceName: 'MacBook Air M3', platform: 'macOS · Chrome', timezone: 'America/Los_Angeles', status: 'active', lastSyncAt: new Date(now - 0.6 * hr).toISOString(), createdAt: new Date(now - 0.6 * hr).toISOString() }
+            ]
+          },
+          {
+            id: 'ord_demo_02',
+            orderNumber: '3849178302',
+            buyerEmail: 'elena.k@example.com',
+            maxDevices: 3,
+            status: 'pending',
+            flagReason: null,
+            approvedAt: null,
+            createdAt: new Date(now - 2.3 * hr).toISOString(),
+            updatedAt: new Date(now - 2.3 * hr).toISOString(),
+            activeDevices: 1,
+            workspaceRevision: null,
+            lastSyncedAt: new Date(now - 2.3 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d2', deviceName: 'iPad Pro 11"', platform: 'iPadOS · Safari', timezone: 'Europe/London', status: 'active', lastSyncAt: new Date(now - 2.3 * hr).toISOString(), createdAt: new Date(now - 2.3 * hr).toISOString() }
+            ]
+          },
+          {
+            id: 'ord_demo_03',
+            orderNumber: '3848905129',
+            buyerEmail: 'david.chen@example.com',
+            maxDevices: 3,
+            status: 'flagged_shared',
+            flagReason: 'Auto-flagged: exceeded device limit or suspicious multi-timezone sharing.',
+            approvedAt: new Date(now - 120 * hr).toISOString(),
+            createdAt: new Date(now - 140 * hr).toISOString(),
+            updatedAt: new Date(now - 4 * hr).toISOString(),
+            activeDevices: 3,
+            workspaceRevision: 42,
+            lastSyncedAt: new Date(now - 4 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d3a', deviceName: 'Windows Desktop', platform: 'Win32 · Edge', timezone: 'America/New_York', status: 'active', lastSyncAt: new Date(now - 4 * hr).toISOString(), createdAt: new Date(now - 120 * hr).toISOString() },
+              { id: 'dev_d3b', deviceName: 'iPhone 16 Pro', platform: 'iOS · Safari', timezone: 'Europe/Berlin', status: 'active', lastSyncAt: new Date(now - 5 * hr).toISOString(), createdAt: new Date(now - 36 * hr).toISOString() },
+              { id: 'dev_d3c', deviceName: 'ThinkPad X1', platform: 'Linux · Firefox', timezone: 'Asia/Tokyo', status: 'active', lastSyncAt: new Date(now - 8 * hr).toISOString(), createdAt: new Date(now - 10 * hr).toISOString() }
+            ]
+          },
+          {
+            id: 'ord_demo_04',
+            orderNumber: '3848612940',
+            buyerEmail: 'priya.nair@example.com',
+            maxDevices: 3,
+            status: 'approved',
+            flagReason: null,
+            approvedAt: new Date(now - 96 * hr).toISOString(),
+            createdAt: new Date(now - 100 * hr).toISOString(),
+            updatedAt: new Date(now - 1.2 * hr).toISOString(),
+            activeDevices: 2,
+            workspaceRevision: 19,
+            lastSyncedAt: new Date(now - 1.2 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d4a', deviceName: 'Surface Laptop 6', platform: 'Win32 · Chrome', timezone: 'Asia/Kolkata', status: 'active', lastSyncAt: new Date(now - 1.2 * hr).toISOString(), createdAt: new Date(now - 96 * hr).toISOString() },
+              { id: 'dev_d4b', deviceName: 'Pixel 9', platform: 'Android · Chrome', timezone: 'Asia/Kolkata', status: 'active', lastSyncAt: new Date(now - 6 * hr).toISOString(), createdAt: new Date(now - 70 * hr).toISOString() }
+            ]
+          },
+          {
+            id: 'ord_demo_05',
+            orderNumber: '3848120045',
+            buyerEmail: 'lucas.martin@example.com',
+            maxDevices: 3,
+            status: 'rejected',
+            flagReason: 'Order number could not be matched in Etsy Orders.',
+            approvedAt: null,
+            createdAt: new Date(now - 210 * hr).toISOString(),
+            updatedAt: new Date(now - 205 * hr).toISOString(),
+            activeDevices: 0,
+            workspaceRevision: null,
+            lastSyncedAt: new Date(now - 210 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d5', deviceName: 'Chrome on Windows', platform: 'Win32 · Chrome', timezone: 'America/Chicago', status: 'revoked', lastSyncAt: new Date(now - 210 * hr).toISOString(), createdAt: new Date(now - 210 * hr).toISOString() }
+            ]
+          },
+          {
+            id: 'ord_demo_06',
+            orderNumber: '3847991032',
+            buyerEmail: 'hannah.w@example.com',
+            maxDevices: 3,
+            status: 'revoked',
+            flagReason: 'Refund issued on Etsy.',
+            approvedAt: new Date(now - 340 * hr).toISOString(),
+            createdAt: new Date(now - 350 * hr).toISOString(),
+            updatedAt: new Date(now - 150 * hr).toISOString(),
+            activeDevices: 0,
+            workspaceRevision: 8,
+            lastSyncedAt: new Date(now - 160 * hr).toISOString(),
+            devices: [
+              { id: 'dev_d6', deviceName: 'MacBook Pro 14"', platform: 'macOS · Safari', timezone: 'Australia/Sydney', status: 'revoked', lastSyncAt: new Date(now - 160 * hr).toISOString(), createdAt: new Date(now - 340 * hr).toISOString() }
+            ]
+          }
+        ];
+      }
+
+      const remembered = safeGet(STORAGE_KEY_REMEMBER, '0') === '1';
+      const initialTheme = safeGet(STORAGE_KEY_THEME, 'light');
+      if (initialTheme === 'dark') document.documentElement.classList.add('dark');
+
+      const state = {
+        mode: 'signed_out', // 'signed_out' | 'live' | 'demo'
+        theme: initialTheme,
+        apiBase: safeGet(STORAGE_KEY_API, DEFAULT_API_BASE),
+        authUrl: DEFAULT_AUTH_URL,
+        bearerToken: safeGet(STORAGE_KEY_BEARER, ''),
+        anonJwt: '',
+        anonJwtExp: 0,
+        adminKey: remembered ? safeGet(STORAGE_KEY_PASS, '') : '',
+        rememberKey: remembered,
+        showPasskey: false,
+        authLoading: false,
+        authError: '',
+        authHint: '',
+        loading: false,
+        lastRefreshedAt: null,
+        autoRefreshSec: 30,
+        alertsEnabled: safeGet('sb_admin_alerts_v1', '0') === '1',
+        knownPendingIds: [],
+        firstLoadDone: false,
+        orders: [],
+        stats: { total: 0, pending: 0, approved: 0, flagged_shared: 0, rejected: 0, revoked: 0, activeDevices: 0 },
+        filterStatus: 'all',
+        search: '',
+        selectedOrderNum: null,
+        detailNotes: '',
+        detailMaxDevices: 3,
+        modal: null, // null | 'sql' | 'add_order' | 'settings' | 'confirm_delete'
+        confirmDeleteOrderNum: null,
+        busyOrder: null,
+        busyDevice: null,
+        addForm: { orderNumber: '', buyerEmail: '', maxDevices: 3, status: 'approved', reason: '' },
+        keyForm: { currentKey: '', newKey: '', confirmKey: '' },
+        settingsApiBase: safeGet(STORAGE_KEY_API, DEFAULT_API_BASE)
+      };
+
+      let refreshTimer = null;
+
+      const STATUS_META = {
+        pending:        { label: 'Pending',        cls: 'status-pending' },
+        approved:       { label: 'Approved',       cls: 'status-approved' },
+        flagged_shared: { label: 'Flagged Shared', cls: 'status-flagged_shared' },
+        rejected:       { label: 'Denied',         cls: 'status-rejected' },
+        revoked:        { label: 'Revoked',        cls: 'status-revoked' }
+      };
+
+      const ICONS = {
+        shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+        lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        ban: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+        flag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+        db: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
+        download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        settings: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+        sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+        copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+        logout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+        trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        device: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>',
+        eye: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeOff: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        bell: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+        chevronRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function relativeTime(iso) {
+        if (!iso) return 'Never';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '—';
+        const diff = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+        if (diff < 60) return 'Just now';
+        if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+        if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+        if (diff < 86400 * 14) return Math.floor(diff / 86400) + 'd ago';
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '—';
+        return d.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      }
+
+      function showToast(msg, kind) {
+        const root = document.getElementById('toast-root');
+        if (!root) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (kind === 'good' ? ' toast-good' : kind === 'error' ? ' toast-error' : '');
+        el.innerHTML = '<span>' + esc(msg) + '</span>';
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 3000);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast((label || 'Text') + ' copied', 'good'))
+            .catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast((label || 'Text') + ' copied', 'good');
+        } catch (_) {
+          showToast('Copy failed — select manually', 'error');
+        }
+      }
+
+      function recomputeStatsFromOrders(list) {
+        const s = { total: list.length, pending: 0, approved: 0, flagged_shared: 0, rejected: 0, revoked: 0, activeDevices: 0 };
+        for (const o of list) {
+          if (Object.prototype.hasOwnProperty.call(s, o.status)) s[o.status]++;
+          const activeCount = Array.isArray(o.devices) ? o.devices.filter(d => d.status === 'active').length : (Number(o.activeDevices) || 0);
+          o.activeDevices = activeCount;
+          s.activeDevices += activeCount;
+        }
+        return s;
+      }
+
+      function filteredOrders() {
+        const q = state.search.trim().toLowerCase();
+        return state.orders.filter(o => {
+          if (state.filterStatus !== 'all' && o.status !== state.filterStatus) return false;
+          if (!q) return true;
+          if ((o.orderNumber || '').toLowerCase().includes(q)) return true;
+          if ((o.buyerEmail || '').toLowerCase().includes(q)) return true;
+          if ((o.flagReason || '').toLowerCase().includes(q)) return true;
+          if (Array.isArray(o.devices)) {
+            return o.devices.some(d =>
+              (d.deviceName || '').toLowerCase().includes(q) ||
+              (d.platform || '').toLowerCase().includes(q) ||
+              (d.timezone || '').toLowerCase().includes(q)
+            );
+          }
+          return false;
+        });
+      }
+
+      function playChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+        } catch (_) {}
+      }
+
+      function updateDocTitle() {
+        const pending = (state.stats && state.stats.pending) || 0;
+        const flagged = (state.stats && state.stats.flagged_shared) || 0;
+        const totalAttn = pending + flagged;
+        document.title = (state.mode !== 'signed_out' && totalAttn > 0)
+          ? '(' + totalAttn + ') Second Brain Admin'
+          : 'Second Brain — Private Admin Workspace';
+      }
+
+      function notifyNewOrders(newOrdersList, isInitial) {
+        const attnOrders = newOrdersList.filter(o => o.status === 'pending' || o.status === 'flagged_shared');
+        const currentIds = attnOrders.map(o => o.orderNumber + ':' + o.status);
+        const added = attnOrders.filter(o => !state.knownPendingIds.includes(o.orderNumber + ':' + o.status));
+        state.knownPendingIds = currentIds;
+        updateDocTitle();
+
+        if (isInitial) {
+          if (attnOrders.length > 0) {
+            showToast(attnOrders.length + ' buyer request' + (attnOrders.length === 1 ? '' : 's') + ' waiting for review', 'good');
+          }
+          return;
+        }
+        if (added.length === 0) return;
+
+        const first = added[0];
+        const msg = added.length === 1
+          ? ('New ' + (first.status === 'flagged_shared' ? 'flagged' : 'pending') + ' order #' + first.orderNumber)
+          : (added.length + ' new buyer orders need review');
+        showToast(msg, 'good');
+        if (state.alertsEnabled) {
+          playChime();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification('Second Brain Admin', { body: msg });
+            }
+          } catch (_) {}
+        }
+      }
+
+      async function toggleAlerts() {
+        if (!state.alertsEnabled) {
+          try {
+            if ('Notification' in window && Notification.permission === 'default') {
+              await Notification.requestPermission();
+            }
+          } catch (_) {}
+          state.alertsEnabled = true;
+          safeSet('sb_admin_alerts_v1', '1');
+          playChime();
+          showToast('Live order alerts enabled', 'good');
+        } else {
+          state.alertsEnabled = false;
+          safeSet('sb_admin_alerts_v1', '0');
+          showToast('Live order alerts muted');
+        }
+        render();
+      }
+
+      async function fetchWithColdStartRetry(url, options, stepLabel) {
+        let lastErr = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            return await fetch(url, options);
+          } catch (e) {
+            lastErr = e;
+            if (attempt === 0) {
+              await new Promise(r => setTimeout(r, 1500));
+            }
+          }
+        }
+        const err = new Error(stepLabel + ' unreachable: ' + (lastErr && lastErr.message || 'Failed to fetch'));
+        err.stage = stepLabel;
+        err.url = url;
+        err.isNetwork = true;
+        throw err;
+      }
+
+      async function getAnonJwt(forceRefresh) {
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (!forceRefresh && state.anonJwt && state.anonJwtExp > nowSec + 120) {
+          return state.anonJwt;
+        }
+        const authBase = (state.authUrl || DEFAULT_AUTH_URL).replace(/\/+$/, '');
+        const res = await fetchWithColdStartRetry(authBase + '/token/anonymous', { method: 'GET' }, 'Neon Auth');
+        if (!res.ok) {
+          const err = new Error('Neon Auth token request failed (HTTP ' + res.status + ')');
+          err.status = res.status;
+          err.stage = 'Neon Auth';
+          throw err;
+        }
+        const rawText = await res.text();
+        let tok = null;
+        let tokenStr = '';
+        try {
+          tok = JSON.parse(rawText);
+          tokenStr = (tok && (tok.token || tok.access_token || tok.jwt || (tok.data && (tok.data.token || tok.data.access_token || tok.data.jwt)))) || '';
+        } catch (_) {
+          tokenStr = rawText.trim();
+        }
+        if (!tokenStr) throw new Error('Neon Auth did not return an anonymous token.');
+        state.anonJwt = tokenStr;
+        state.anonJwtExp = Number((tok && (tok.expires_at || (tok.data && tok.data.expires_at)))) || (nowSec + 3000);
+        return state.anonJwt;
+      }
+
+      async function callRpc(name, payload, _retried) {
+        const base = state.apiBase.replace(/\/+$/, '');
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.bearerToken && state.bearerToken.trim()) {
+          headers['Authorization'] = 'Bearer ' + state.bearerToken.trim();
+        } else {
+          const jwt = await getAnonJwt(Boolean(_retried));
+          headers['Authorization'] = 'Bearer ' + jwt;
+        }
+        const res = await fetchWithColdStartRetry(base + '/rpc/' + name, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload || {})
+        }, 'Neon Data API');
+        if (res.status === 401 && !_retried && !(state.bearerToken && state.bearerToken.trim())) {
+          return callRpc(name, payload, true);
+        }
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (_) {}
+        if (!res.ok) {
+          const msg = (data && (data.message || data.error || data.hint)) || ('Request failed (' + res.status + ')');
+          const err = new Error(msg);
+          err.status = res.status;
+          err.data = data;
+          err.stage = 'Neon Data API';
+          throw err;
+        }
+        return data;
+      }
+
+      function stopAutoRefresh() {
+        if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+      }
+
+      function configureAutoRefresh(sec) {
+        stopAutoRefresh();
+        state.autoRefreshSec = sec;
+        if (sec > 0 && state.mode === 'live') {
+          refreshTimer = setInterval(() => { refreshOrders(true); }, sec * 1000);
+        }
+        render();
+      }
+
+      async function signInLive(e) {
+        if (e) e.preventDefault();
+        const keyInput = document.getElementById('login-passkey');
+        const key = (keyInput ? keyInput.value : state.adminKey).trim();
+        const apiInput = document.getElementById('login-apibase');
+        const api = apiInput ? apiInput.value.trim().replace(/\/+$/, '') : state.apiBase;
+        const bearerInput = document.getElementById('login-bearer');
+        if (bearerInput) state.bearerToken = bearerInput.value.trim();
+
+        if (!api.startsWith('https://')) {
+          state.authError = 'Enter a valid HTTPS Neon Data API URL.';
+          state.authHint = '';
+          render();
+          return;
+        }
+        if (!key.trim()) {
+          state.authError = 'Enter your Admin Passkey to continue.';
+          state.authHint = '';
+          render();
+          return;
+        }
+
+        state.apiBase = api;
+        state.adminKey = key;
+        state.authLoading = true;
+        state.authError = '';
+        state.authHint = '';
+        render();
+
+        try {
+          const data = await callRpc('sb_admin_list_orders', { p_admin_key: key, p_status: null, p_search: null });
+          if (!data || data.ok === false) {
+            state.authError = (data && data.error) || 'Invalid admin passkey.';
+            state.authHint = 'Double-check your passkey or run the one-time SQL setup below to initialize it.';
+            state.authLoading = false;
+            render();
+            return;
+          }
+          safeSet(STORAGE_KEY_API, state.apiBase);
+          if (state.bearerToken) safeSet(STORAGE_KEY_BEARER, state.bearerToken); else safeRemove(STORAGE_KEY_BEARER);
+          safeSet(STORAGE_KEY_REMEMBER, state.rememberKey ? '1' : '0');
+          if (state.rememberKey) safeSet(STORAGE_KEY_PASS, key);
+          else safeRemove(STORAGE_KEY_PASS);
+
+          state.mode = 'live';
+          state.orders = Array.isArray(data.orders) ? data.orders : [];
+          state.stats = data.stats || recomputeStatsFromOrders(state.orders);
+          state.lastRefreshedAt = new Date().toISOString();
+          state.authLoading = false;
+          state.settingsApiBase = state.apiBase;
+          state.firstLoadDone = true;
+          notifyNewOrders(state.orders, true);
+          stopAutoRefresh();
+          if (state.autoRefreshSec > 0) {
+            refreshTimer = setInterval(() => { refreshOrders(true); }, state.autoRefreshSec * 1000);
+          }
+          showToast('Connected to Neon database', 'good');
+          render();
+        } catch (err) {
+          state.authLoading = false;
+          const m = String(err && err.message || '');
+          const status = err && err.status;
+          const code = err && err.data && err.data.code;
+          if (status === 401 || code === 'PGRST302' || /missing authentication credentials|JWT/i.test(m)) {
+            state.authError = 'Neon Data API requires a Bearer JWT token (HTTP 401).';
+            state.authHint = 'In Neon → Data API, allow anonymous/unauthenticated RPC calls for Second Brain, OR paste your Neon Auth JWT token in the optional field above.';
+          } else if (/Could not find the function|404|sb_admin_list_orders/i.test(m)) {
+            state.authError = 'Admin SQL functions are not installed in your Neon database yet.';
+            state.authHint = 'Open "SQL Setup", copy the migration, and run it once in your Neon SQL Editor.';
+          } else if (err && err.isNetwork) {
+            const inFrame = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+            const onFile = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+            state.authError = err.stage + ' connection blocked (after retry).';
+            if (inFrame) {
+              state.authHint = 'This page is running inside a preview frame that can block network requests. Download and double-click second-brain-admin.html in Chrome/Edge directly.';
+            } else if (onFile) {
+              state.authHint = 'Blocked while calling ' + err.url + '. Check that your Neon branch is active, CORS allows this origin (or "*"), and no ad blocker/VPN is blocking *.neon.tech.';
+            } else {
+              state.authHint = 'Blocked while calling ' + err.url + '. Check Neon Console (branch active, Data API & Auth enabled, CORS origins) or press F12 → Console for the exact browser error.';
+            }
+          } else {
+            state.authError = m ? ('Connection error: ' + m) : 'Could not reach your Neon Data API from here.';
+            state.authHint = 'Check your Neon Data API URL, make sure Data API is enabled, or open this file directly in your browser.';
+          }
+          render();
+        }
+      }
+
+      function enterDemoMode() {
+        stopAutoRefresh();
+        state.mode = 'demo';
+        state.orders = createDemoOrders();
+        state.stats = recomputeStatsFromOrders(state.orders);
+        state.lastRefreshedAt = new Date().toISOString();
+        state.filterStatus = 'all';
+        state.search = '';
+        state.selectedOrderNum = null;
+        showToast('Opened Demo Preview with sample Etsy orders', 'good');
+        render();
+      }
+
+      function signOut() {
+        stopAutoRefresh();
+        state.mode = 'signed_out';
+        state.orders = [];
+        state.selectedOrderNum = null;
+        state.modal = null;
+        state.knownPendingIds = [];
+        state.firstLoadDone = false;
+        updateDocTitle();
+        if (!state.rememberKey) state.adminKey = '';
+        state.authError = '';
+        state.authHint = '';
+        render();
+      }
+
+      async function refreshOrders(silent) {
+        if (state.mode === 'demo') {
+          state.stats = recomputeStatsFromOrders(state.orders);
+          state.lastRefreshedAt = new Date().toISOString();
+          if (!silent) showToast('Refreshed demo queue');
+          render();
+          return;
+        }
+        if (state.mode !== 'live') return;
+        if (!silent) { state.loading = true; render(); }
+        try {
+          const data = await callRpc('sb_admin_list_orders', { p_admin_key: state.adminKey, p_status: null, p_search: null });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Failed to refresh orders', 'error');
+          } else {
+            state.orders = Array.isArray(data.orders) ? data.orders : [];
+            state.stats = data.stats || recomputeStatsFromOrders(state.orders);
+            state.lastRefreshedAt = new Date().toISOString();
+            notifyNewOrders(state.orders, !state.firstLoadDone);
+            state.firstLoadDone = true;
+            if (!silent) showToast('Queue refreshed', 'good');
+          }
+        } catch (err) {
+          if (!silent) showToast(err.message || 'Refresh failed', 'error');
+        } finally {
+          state.loading = false;
+          render();
+        }
+      }
+
+      async function updateOrderStatus(orderNumber, action, opts) {
+        const options = opts || {};
+        const normAction = action === 'deny' ? 'rejected' : action === 'approve' ? 'approved' : action === 'revoke' ? 'revoked' : action === 'flag' ? 'flagged_shared' : action;
+        state.busyOrder = orderNumber;
+        render();
+
+        if (state.mode === 'demo') {
+          const target = state.orders.find(o => o.orderNumber === orderNumber);
+          if (target) {
+            target.status = normAction;
+            if (options.maxDevices != null) target.maxDevices = Math.max(1, Math.min(20, Number(options.maxDevices) || 3));
+            target.flagReason = normAction === 'approved'
+              ? (options.reason ? options.reason.trim() : null)
+              : (options.reason && options.reason.trim() ? options.reason.trim() : ('Set to ' + normAction + ' by shop owner.'));
+            if (normAction === 'approved' && !target.approvedAt) target.approvedAt = new Date().toISOString();
+            target.updatedAt = new Date().toISOString();
+            if (['rejected', 'revoked', 'flagged_shared'].includes(normAction) && Array.isArray(target.devices)) {
+              target.devices.forEach(d => { d.status = 'revoked'; });
+            } else if (normAction === 'approved' && Array.isArray(target.devices) && target.devices.length === 1) {
+              target.devices[0].status = 'active';
+            }
+          }
+          state.stats = recomputeStatsFromOrders(state.orders);
+          updateDocTitle();
+          state.busyOrder = null;
+          if (state.selectedOrderNum === orderNumber && target) {
+            state.detailNotes = target.flagReason || '';
+            state.detailMaxDevices = target.maxDevices;
+          }
+          showToast('Order #' + orderNumber + ' marked ' + (STATUS_META[normAction] ? STATUS_META[normAction].label : normAction), 'good');
+          render();
+          return;
+        }
+
+        try {
+          const data = await callRpc('sb_admin_update_order', {
+            p_admin_key: state.adminKey,
+            p_order_number: orderNumber,
+            p_action: normAction,
+            p_max_devices: options.maxDevices != null ? Number(options.maxDevices) : null,
+            p_reason: options.reason != null ? String(options.reason) : null
+          });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Update failed', 'error');
+          } else {
+            showToast('Order #' + orderNumber + ' → ' + (STATUS_META[data.status] ? STATUS_META[data.status].label : data.status), 'good');
+            await refreshOrders(true);
+            const refreshed = state.orders.find(o => o.orderNumber === orderNumber);
+            if (refreshed && state.selectedOrderNum === orderNumber) {
+              state.detailNotes = refreshed.flagReason || '';
+              state.detailMaxDevices = refreshed.maxDevices;
+            }
+          }
+        } catch (err) {
+          showToast(err.message || 'Update failed', 'error');
+        } finally {
+          state.busyOrder = null;
+          render();
+        }
+      }
+
+      async function toggleDevice(deviceId, orderNumber, restore) {
+        state.busyDevice = deviceId;
+        render();
+
+        if (state.mode === 'demo') {
+          const order = state.orders.find(o => o.orderNumber === orderNumber);
+          if (order && Array.isArray(order.devices)) {
+            const dev = order.devices.find(d => d.id === deviceId);
+            if (dev) dev.status = restore ? 'active' : 'revoked';
+          }
+          state.stats = recomputeStatsFromOrders(state.orders);
+          state.busyDevice = null;
+          showToast(restore ? 'Device slot restored' : 'Device slot revoked', 'good');
+          render();
+          return;
+        }
+
+        try {
+          const data = await callRpc('sb_admin_revoke_device', {
+            p_admin_key: state.adminKey,
+            p_device_id: deviceId,
+            p_restore: Boolean(restore)
+          });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Device update failed', 'error');
+          } else {
+            showToast(restore ? 'Device slot restored' : 'Device slot revoked', 'good');
+            await refreshOrders(true);
+          }
+        } catch (err) {
+          showToast(err.message || 'Device update failed', 'error');
+        } finally {
+          state.busyDevice = null;
+          render();
+        }
+      }
+
+      async function submitAddOrder(e) {
+        if (e) e.preventDefault();
+        const f = state.addForm;
+        const cleanNum = String(f.orderNumber || '').trim().replace(/^#/, '').toUpperCase();
+        if (cleanNum.length < 4) {
+          showToast('Enter a valid order number (at least 4 characters).', 'error');
+          return;
+        }
+
+        if (state.mode === 'demo') {
+          const existing = state.orders.find(o => o.orderNumber === cleanNum);
+          const nowIso = new Date().toISOString();
+          if (existing) {
+            existing.buyerEmail = f.buyerEmail.trim() || existing.buyerEmail;
+            existing.maxDevices = Math.max(1, Math.min(20, Number(f.maxDevices) || 3));
+            existing.status = f.status;
+            existing.flagReason = f.reason.trim() || null;
+            existing.updatedAt = nowIso;
+          } else {
+            state.orders.unshift({
+              id: 'ord_demo_' + Math.random().toString(36).slice(2, 8),
+              orderNumber: cleanNum,
+              buyerEmail: f.buyerEmail.trim(),
+              maxDevices: Math.max(1, Math.min(20, Number(f.maxDevices) || 3)),
+              status: f.status,
+              flagReason: f.reason.trim() || null,
+              approvedAt: f.status === 'approved' ? nowIso : null,
+              createdAt: nowIso,
+              updatedAt: nowIso,
+              activeDevices: 0,
+              workspaceRevision: null,
+              lastSyncedAt: null,
+              devices: []
+            });
+          }
+          state.stats = recomputeStatsFromOrders(state.orders);
+          state.modal = null;
+          state.addForm = { orderNumber: '', buyerEmail: '', maxDevices: 3, status: 'approved', reason: '' };
+          showToast('Order #' + cleanNum + ' saved', 'good');
+          render();
+          return;
+        }
+
+        try {
+          const data = await callRpc('sb_admin_add_order', {
+            p_admin_key: state.adminKey,
+            p_order_number: cleanNum,
+            p_buyer_email: f.buyerEmail.trim(),
+            p_max_devices: Number(f.maxDevices) || 3,
+            p_status: f.status,
+            p_reason: f.reason.trim() || null
+          });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Could not add order', 'error');
+            return;
+          }
+          state.modal = null;
+          state.addForm = { orderNumber: '', buyerEmail: '', maxDevices: 3, status: 'approved', reason: '' };
+          showToast('Order #' + cleanNum + ' saved (' + data.status + ')', 'good');
+          await refreshOrders(true);
+        } catch (err) {
+          showToast(err.message || 'Could not add order', 'error');
+        }
+      }
+
+      async function confirmDeleteOrder() {
+        const orderNumber = state.confirmDeleteOrderNum;
+        if (!orderNumber) return;
+
+        if (state.mode === 'demo') {
+          state.orders = state.orders.filter(o => o.orderNumber !== orderNumber);
+          state.stats = recomputeStatsFromOrders(state.orders);
+          state.modal = null;
+          state.confirmDeleteOrderNum = null;
+          if (state.selectedOrderNum === orderNumber) state.selectedOrderNum = null;
+          showToast('Deleted order #' + orderNumber, 'good');
+          render();
+          return;
+        }
+
+        try {
+          const data = await callRpc('sb_admin_delete_order', {
+            p_admin_key: state.adminKey,
+            p_order_number: orderNumber
+          });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Delete failed', 'error');
+            return;
+          }
+          state.modal = null;
+          state.confirmDeleteOrderNum = null;
+          if (state.selectedOrderNum === orderNumber) state.selectedOrderNum = null;
+          showToast('Deleted order #' + orderNumber, 'good');
+          await refreshOrders(true);
+        } catch (err) {
+          showToast(err.message || 'Delete failed', 'error');
+        }
+      }
+
+      async function submitChangeKey(e) {
+        if (e) e.preventDefault();
+        const k = state.keyForm;
+        if (k.newKey.length < 8) {
+          showToast('New passkey must be at least 8 characters.', 'error');
+          return;
+        }
+        if (k.newKey !== k.confirmKey) {
+          showToast('New passkeys do not match.', 'error');
+          return;
+        }
+        if (state.mode === 'demo') {
+          state.keyForm = { currentKey: '', newKey: '', confirmKey: '' };
+          showToast('Passkey rotation is disabled in Demo Preview.', 'error');
+          return;
+        }
+        try {
+          const data = await callRpc('sb_admin_change_key', {
+            p_admin_key: k.currentKey || state.adminKey,
+            p_new_key: k.newKey
+          });
+          if (!data || data.ok === false) {
+            showToast((data && data.error) || 'Could not update passkey', 'error');
+            return;
+          }
+          state.adminKey = k.newKey;
+          if (state.rememberKey) safeSet(STORAGE_KEY_PASS, k.newKey);
+          state.keyForm = { currentKey: '', newKey: '', confirmKey: '' };
+          showToast('Admin passkey updated', 'good');
+          render();
+        } catch (err) {
+          showToast(err.message || 'Could not update passkey', 'error');
+        }
+      }
+
+      function exportOrdersCsv() {
+        const rows = filteredOrders();
+        const header = ['Order Number', 'Buyer Email', 'Status', 'Active Devices', 'Max Devices', 'Workspace Rev', 'Flag Reason', 'Created At', 'Last Synced At'];
+        const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const lines = [header.map(csvCell).join(',')];
+        for (const o of rows) {
+          lines.push([
+            o.orderNumber,
+            o.buyerEmail || '',
+            o.status,
+            o.activeDevices,
+            o.maxDevices,
+            o.workspaceRevision == null ? '' : o.workspaceRevision,
+            o.flagReason || '',
+            o.createdAt || '',
+            o.lastSyncedAt || ''
+          ].map(csvCell).join(','));
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'second-brain-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+        showToast('Exported ' + rows.length + ' orders to CSV', 'good');
+      }
+
+      function openOrderDetail(orderNumber) {
+        const o = state.orders.find(x => x.orderNumber === orderNumber);
+        if (!o) return;
+        state.selectedOrderNum = orderNumber;
+        state.detailNotes = o.flagReason || '';
+        state.detailMaxDevices = o.maxDevices || 3;
+        render();
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+        safeSet(STORAGE_KEY_THEME, state.theme);
+        render();
+      }
+
+      function statusBadge(status) {
+        const m = STATUS_META[status] || { label: status, cls: 'status-revoked' };
+        return '<span class="pill ' + m.cls + '"><span class="pill-dot"></span>' + esc(m.label) + '</span>';
+      }
+
+      function renderLogin() {
+        return `
+          <div class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+            <div class="w-full max-w-[440px]">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                    ${ICONS.shield}
+                  </div>
+                  <div>
+                    <div class="text-[15px] font-semibold tracking-tight leading-tight">Second Brain</div>
+                    <div class="text-[12px]" style="color: var(--text-muted);">Private Admin Workspace</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm" id="btn-theme-toggle" title="Toggle theme">
+                  ${state.theme === 'dark' ? ICONS.sun : ICONS.moon}
+                </button>
+              </div>
+
+              <div class="card p-6 sm:p-7">
+                <h1 class="text-[20px] font-semibold tracking-tight mb-1">Owner Sign-In</h1>
+                <p class="text-[13px] mb-5" style="color: var(--text-muted);">
+                  Approve, deny, or revoke Etsy buyer access for Cloud Sync using your private Neon passkey.
+                </p>
+
+                <form id="login-form" class="space-y-4">
+                  <div>
+                    <label for="login-passkey" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-muted);">Admin Passkey</label>
+                    <div class="relative">
+                      <input id="login-passkey" type="${state.showPasskey ? 'text' : 'password'}" class="input pr-10"
+                        placeholder="Enter your private passkey" value="${esc(state.adminKey)}" autocomplete="current-password" />
+                      <button type="button" id="btn-toggle-pass" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md" style="color: var(--text-soft);" title="Show or hide passkey">
+                        ${state.showPasskey ? ICONS.eyeOff : ICONS.eye}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="login-apibase" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-muted);">Neon Data API Endpoint</label>
+                    <input id="login-apibase" type="url" class="input text-[12px] mono"
+                      value="${esc(state.apiBase)}" placeholder="https://ep-xxxx.apirest.aws.neon.tech/neondb/rest/v1" />
+                  </div>
+
+                  <div>
+                    <label for="login-bearer" class="block text-[12px] font-medium mb-1.5" style="color: var(--text-muted);">Neon Auth Override Token <span style="color: var(--text-soft);">(auto-handled — leave blank)</span></label>
+                    <input id="login-bearer" type="password" class="input text-[12px] mono"
+                      value="${esc(state.bearerToken)}" placeholder="Auto-fetched from Neon Auth" />
+                  </div>
+
+                  <label class="flex items-center gap-2 text-[12.5px] cursor-pointer select-none" style="color: var(--text-muted);">
+                    <input id="chk-remember" type="checkbox" ${state.rememberKey ? 'checked' : ''} class="rounded border-gray-300" />
+                    Remember passkey in this browser only
+                  </label>
+
+                  ${state.authError ? `
+                    <div class="rounded-xl p-3 text-[12.5px]" style="background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger);">
+                      <div class="font-semibold">${esc(state.authError)}</div>
+                      ${state.authHint ? `<div class="mt-1 opacity-90">${esc(state.authHint)}</div>` : ''}
+                    </div>
+                  ` : ''}
+
+                  <button type="submit" class="btn btn-primary w-full py-2.5 text-[13.5px]" ${state.authLoading ? 'disabled' : ''}>
+                    ${state.authLoading ? `<span class="spin">${ICONS.refresh}</span> Connecting…` : `${ICONS.lock} Connect Live Neon`}
+                  </button>
+                </form>
+
+                <div class="flex items-center gap-3 my-4">
+                  <div class="h-px flex-1" style="background: var(--border);"></div>
+                  <span class="text-[11px] font-medium uppercase tracking-wider" style="color: var(--text-soft);">or</span>
+                  <div class="h-px flex-1" style="background: var(--border);"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" id="btn-enter-demo" class="btn w-full">
+                    ${ICONS.device} Demo Preview
+                  </button>
+                  <button type="button" id="btn-open-sql" class="btn w-full">
+                    ${ICONS.db} SQL Setup
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-center text-[11.5px] mt-4" style="color: var(--text-soft);">
+                Zero passwords are stored inside this file. Keep this HTML private.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKpiCard(label, value, accentColor, sub) {
+        return `
+          <div class="card p-4 flex flex-col justify-between min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium truncate" style="color: var(--text-muted);">${esc(label)}</span>
+              <span class="w-2 h-2 rounded-full shrink-0" style="background: ${accentColor};"></span>
+            </div>
+            <div class="text-[26px] font-semibold tracking-tight mono mt-2 leading-none">${value}</div>
+            <div class="text-[11.5px] mt-1.5 truncate" style="color: var(--text-soft);">${esc(sub)}</div>
+          </div>
+        `;
+      }
+
+      function renderDashboard() {
+        const s = state.stats;
+        const list = filteredOrders();
+        const flaggedOrDenied = (s.flagged_shared || 0) + (s.rejected || 0) + (s.revoked || 0);
+        const tabs = [
+          { id: 'all', label: 'All', count: s.total || 0 },
+          { id: 'pending', label: 'Pending', count: s.pending || 0 },
+          { id: 'approved', label: 'Approved', count: s.approved || 0 },
+          { id: 'flagged_shared', label: 'Flagged', count: s.flagged_shared || 0 },
+          { id: 'rejected', label: 'Denied', count: s.rejected || 0 },
+          { id: 'revoked', label: 'Revoked', count: s.revoked || 0 }
+        ];
+
+        const orderRowsDesktop = list.map(o => {
+          const busy = state.busyOrder === o.orderNumber;
+          const pct = Math.min(100, Math.round(((o.activeDevices || 0) / Math.max(1, o.maxDevices || 3)) * 100));
+          const barColor = o.activeDevices >= o.maxDevices ? 'var(--flag)' : o.status === 'approved' ? 'var(--good)' : 'var(--accent)';
+          return `
+            <tr class="order-row border-t" style="border-color: var(--border);" data-open-order="${esc(o.orderNumber)}">
+              <td class="px-4 py-3.5 align-middle">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-[13.5px] mono">#${esc(o.orderNumber)}</span>
+                </div>
+                <div class="text-[12px] truncate max-w-[220px]" style="color: var(--text-muted);">${esc(o.buyerEmail || 'No email provided')}</div>
+              </td>
+              <td class="px-4 py-3.5 align-middle">
+                ${statusBadge(o.status)}
+                ${o.flagReason ? `<div class="text-[11px] mt-1 truncate max-w-[200px]" style="color: var(--text-soft);" title="${esc(o.flagReason)}">${esc(o.flagReason)}</div>` : ''}
+              </td>
+              <td class="px-4 py-3.5 align-middle">
+                <div class="flex items-center gap-2">
+                  <span class="text-[12.5px] font-medium mono">${o.activeDevices || 0}/${o.maxDevices || 3}</span>
+                  <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--surface-subtle);">
+                    <div class="h-full rounded-full" style="width:${pct}%; background:${barColor};"></div>
+                  </div>
+                </div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-soft);">
+                  ${o.workspaceRevision != null ? 'Rev ' + o.workspaceRevision : 'No sync yet'}
+                </div>
+              </td>
+              <td class="px-4 py-3.5 align-middle text-[12.5px]" style="color: var(--text-muted);">
+                <div>${esc(relativeTime(o.createdAt))}</div>
+                <div class="text-[11px]" style="color: var(--text-soft);">Sync: ${esc(relativeTime(o.lastSyncedAt))}</div>
+              </td>
+              <td class="px-4 py-3.5 align-middle text-right" data-stop-row="1">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  ${o.status !== 'approved' ? `
+                    <button class="btn btn-sm btn-good" data-action="approve" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                      ${ICONS.check} Approve
+                    </button>
+                  ` : ''}
+                  ${o.status === 'pending' || o.status === 'flagged_shared' ? `
+                    <button class="btn btn-sm btn-danger" data-action="reject" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                      ${ICONS.x} Deny
+                    </button>
+                  ` : ''}
+                  ${o.status === 'approved' ? `
+                    <button class="btn btn-sm btn-danger" data-action="revoke" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                      ${ICONS.ban} Revoke
+                    </button>
+                  ` : ''}
+                  <button class="btn btn-sm" data-open-order="${esc(o.orderNumber)}" title="Manage devices & details">
+                    ${ICONS.chevronRight}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const orderCardsMobile = list.map(o => {
+          const busy = state.busyOrder === o.orderNumber;
+          return `
+            <div class="p-4 border-t" style="border-color: var(--border);" data-open-order="${esc(o.orderNumber)}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-semibold text-[14px] mono">#${esc(o.orderNumber)}</div>
+                  <div class="text-[12px] truncate" style="color: var(--text-muted);">${esc(o.buyerEmail || 'No email provided')}</div>
+                </div>
+                ${statusBadge(o.status)}
+              </div>
+              <div class="flex items-center justify-between text-[11.5px] mt-2.5" style="color: var(--text-soft);">
+                <span class="mono">Devices: ${o.activeDevices || 0}/${o.maxDevices || 3}</span>
+                <span>${esc(relativeTime(o.createdAt))} · Sync ${esc(relativeTime(o.lastSyncedAt))}</span>
+              </div>
+              ${o.flagReason ? `<div class="text-[11.5px] mt-1.5" style="color: var(--text-muted);">${esc(o.flagReason)}</div>` : ''}
+              <div class="flex flex-wrap gap-2 mt-3" data-stop-row="1">
+                ${o.status !== 'approved' ? `
+                  <button class="btn btn-sm btn-good flex-1" data-action="approve" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                    ${ICONS.check} Approve
+                  </button>
+                ` : ''}
+                ${o.status === 'pending' || o.status === 'flagged_shared' ? `
+                  <button class="btn btn-sm btn-danger flex-1" data-action="reject" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                    ${ICONS.x} Deny
+                  </button>
+                ` : ''}
+                ${o.status === 'approved' ? `
+                  <button class="btn btn-sm btn-danger flex-1" data-action="revoke" data-order="${esc(o.orderNumber)}" ${busy ? 'disabled' : ''}>
+                    ${ICONS.ban} Revoke
+                  </button>
+                ` : ''}
+                <button class="btn btn-sm" data-open-order="${esc(o.orderNumber)}">Details</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="min-h-screen flex flex-col">
+            <header class="sticky top-0 z-30 border-b" style="background: var(--surface); border-color: var(--border);">
+              <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                    ${ICONS.shield}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-[14.5px] tracking-tight truncate">Second Brain Admin</span>
+                      <span class="pill ${state.mode === 'live' ? 'status-approved' : 'status-pending'} hidden sm:inline-flex">
+                        <span class="pill-dot"></span>${state.mode === 'live' ? 'Live Neon' : 'Demo Mode'}
+                      </span>
+                    </div>
+                    <div class="text-[11px] truncate hidden sm:block" style="color: var(--text-soft);">
+                      ${state.lastRefreshedAt ? 'Updated ' + esc(relativeTime(state.lastRefreshedAt)) : 'Ready'}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button class="btn btn-sm ${state.alertsEnabled ? 'btn-good' : ''}" id="btn-toggle-alerts" title="Toggle new order notifications & chime">
+                    ${ICONS.bell}
+                    <span class="hidden lg:inline">${state.alertsEnabled ? 'Alerts On' : 'Alerts'}</span>
+                  </button>
+                  <button class="btn btn-sm" id="btn-refresh" title="Refresh orders" ${state.loading ? 'disabled' : ''}>
+                    <span class="${state.loading ? 'spin' : ''}">${ICONS.refresh}</span>
+                    <span class="hidden md:inline">Refresh</span>
+                  </button>
+                  <button class="btn btn-sm btn-primary" id="btn-open-add">
+                    ${ICONS.plus}
+                    <span class="hidden sm:inline">Add Order</span>
+                  </button>
+                  <button class="btn btn-sm hidden sm:inline-flex" id="btn-export" title="Export CSV">
+                    ${ICONS.download}
+                  </button>
+                  <button class="btn btn-sm" id="btn-open-sql" title="SQL Setup">
+                    ${ICONS.db}
+                  </button>
+                  <button class="btn btn-sm" id="btn-open-settings" title="Settings">
+                    ${ICONS.settings}
+                  </button>
+                  <button class="btn btn-sm" id="btn-theme-toggle" title="Toggle theme">
+                    ${state.theme === 'dark' ? ICONS.sun : ICONS.moon}
+                  </button>
+                  <button class="btn btn-sm" id="btn-sign-out" title="Lock workspace">
+                    ${ICONS.logout}
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <main class="max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-6 space-y-5 flex-1">
+              ${state.mode === 'demo' ? `
+                <div class="rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn);">
+                  <span><strong>Demo Preview active:</strong> Changes stay in memory only. Run the SQL Setup in Neon and sign in to manage real buyers.</span>
+                  <button class="btn btn-sm" id="btn-switch-live">Connect Live Neon</button>
+                </div>
+              ` : ''}
+
+              ${((s.pending || 0) + (s.flagged_shared || 0)) > 0 ? `
+                <div class="rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent);">
+                  <span><strong>${(s.pending || 0) + (s.flagged_shared || 0)} buyer request${((s.pending || 0) + (s.flagged_shared || 0)) === 1 ? '' : 's'} need attention</strong> (${s.pending || 0} pending, ${s.flagged_shared || 0} flagged).</span>
+                  <button class="btn btn-sm btn-primary" id="btn-review-pending">Review Pending</button>
+                </div>
+              ` : ''}
+
+              <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                ${renderKpiCard('Total Orders', s.total || 0, '#2563eb', 'All buyer records')}
+                ${renderKpiCard('Pending Review', s.pending || 0, '#d97706', 'Awaiting approval')}
+                ${renderKpiCard('Approved', s.approved || 0, '#059669', 'Cloud sync active')}
+                ${renderKpiCard('Flagged / Denied', flaggedOrDenied, '#dc2626', 'Blocked or review')}
+                ${renderKpiCard('Active Devices', s.activeDevices || 0, '#7c3aed', 'Authorized slots')}
+              </section>
+
+              <section class="card overflow-hidden">
+                <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="seg-bar" role="tablist" aria-label="Filter orders by status">
+                    ${tabs.map(t => `
+                      <button class="seg-btn ${state.filterStatus === t.id ? 'active' : ''}" data-filter="${t.id}">
+                        <span>${t.label}</span>
+                        <span class="seg-count">${t.count}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="relative w-full lg:w-72">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-soft);">${ICONS.search}</span>
+                    <input id="search-input" type="search" class="input pl-9 py-2 text-[13px]"
+                      placeholder="Order #, email, device…" value="${esc(state.search)}" />
+                  </div>
+                </div>
+
+                ${list.length === 0 ? `
+                  <div class="px-6 py-14 text-center border-t" style="border-color: var(--border);">
+                    <div class="text-[14.5px] font-semibold mb-1">No matching orders</div>
+                    <div class="text-[13px]" style="color: var(--text-muted);">
+                      ${state.orders.length === 0
+                        ? 'Buyer requests submitted in Second Brain will appear here automatically.'
+                        : 'Try clearing your search or switching status filters.'}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="text-[11px] font-semibold uppercase tracking-wider border-t" style="color: var(--text-soft); border-color: var(--border); background: var(--surface-subtle);">
+                          <th class="px-4 py-2.5">Order / Buyer</th>
+                          <th class="px-4 py-2.5">Status</th>
+                          <th class="px-4 py-2.5">Devices</th>
+                          <th class="px-4 py-2.5">Activity</th>
+                          <th class="px-4 py-2.5 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>${orderRowsDesktop}</tbody>
+                    </table>
+                  </div>
+                  <div class="md:hidden">${orderCardsMobile}</div>
+                `}
+              </section>
+            </main>
+          </div>
+        `;
+      }
+
+      function renderOrderDetailModal() {
+        if (!state.selectedOrderNum) return '';
+        const o = state.orders.find(x => x.orderNumber === state.selectedOrderNum);
+        if (!o) return '';
+        const devices = Array.isArray(o.devices) ? o.devices : [];
+        const busy = state.busyOrder === o.orderNumber;
+
+        const approvedMsg = `Hi! Your Second Brain Cloud Sync access for Etsy order #${o.orderNumber} is now approved. Return to Settings → Cloud Sync in your app and tap "Check Approval Status" to activate syncing across up to ${o.maxDevices} devices.`;
+        const flaggedMsg = `Hi! Our system paused Cloud Sync on Etsy order #${o.orderNumber} because it detected multiple devices/timezones. Please reply to confirm which devices are yours so I can re-approve your access right away.`;
+        const deniedMsg = `Hi! We couldn't approve Cloud Sync for order #${o.orderNumber} because we couldn't verify this order number. Please reply with your exact Etsy Order Number and email so we can help.`;
+
+        return `
+          <div class="modal-backdrop" data-close-modal="detail">
+            <div class="modal-panel max-w-[640px] p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <h2 class="text-[18px] font-semibold tracking-tight mono">#${esc(o.orderNumber)}</h2>
+                    ${statusBadge(o.status)}
+                  </div>
+                  <div class="text-[12.5px] mt-1" style="color: var(--text-muted);">
+                    ${esc(o.buyerEmail || 'No email provided')} · Created ${esc(formatDateTime(o.createdAt))}
+                  </div>
+                </div>
+                <button class="btn btn-sm" data-close-modal="detail" aria-label="Close">${ICONS.x}</button>
+              </div>
+
+              <div class="py-4 space-y-5">
+                <div>
+                  <div class="text-[11.5px] font-semibold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Quick Decision</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button class="btn btn-sm btn-good" data-detail-action="approve" ${busy ? 'disabled' : ''}>${ICONS.check} Approve</button>
+                    <button class="btn btn-sm btn-danger" data-detail-action="reject" ${busy ? 'disabled' : ''}>${ICONS.x} Deny</button>
+                    <button class="btn btn-sm btn-danger" data-detail-action="revoke" ${busy ? 'disabled' : ''}>${ICONS.ban} Revoke</button>
+                    <button class="btn btn-sm btn-warn" data-detail-action="flag_shared" ${busy ? 'disabled' : ''}>${ICONS.flag} Flag Shared</button>
+                    <button class="btn btn-sm" data-detail-action="pending" ${busy ? 'disabled' : ''}>Set Pending</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl" style="background: var(--surface-subtle); border: 1px solid var(--border);">
+                  <div>
+                    <label for="detail-max-devices" class="block text-[11.5px] font-medium mb-1" style="color: var(--text-muted);">Max Devices</label>
+                    <input id="detail-max-devices" type="number" min="1" max="20" class="input py-1.5 mono" value="${esc(state.detailMaxDevices)}" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="detail-notes" class="block text-[11.5px] font-medium mb-1" style="color: var(--text-muted);">Admin Note / Flag Reason (shown to buyer if denied)</label>
+                    <input id="detail-notes" type="text" class="input py-1.5" placeholder="Optional note or reason…" value="${esc(state.detailNotes)}" />
+                  </div>
+                  <div class="sm:col-span-3 flex justify-end">
+                    <button class="btn btn-sm btn-primary" id="btn-save-detail-meta" ${busy ? 'disabled' : ''}>Save Limit & Note</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11.5px] font-semibold uppercase tracking-wider" style="color: var(--text-soft);">Registered Devices (${o.activeDevices || 0}/${o.maxDevices || 3} active)</span>
+                    ${o.workspaceRevision != null ? `<span class="text-[11.5px] mono" style="color: var(--text-muted);">Cloud rev ${o.workspaceRevision}</span>` : ''}
+                  </div>
+                  ${devices.length === 0 ? `
+                    <div class="text-[12.5px] p-3.5 rounded-xl text-center" style="background: var(--surface-subtle); color: var(--text-muted);">
+                      No devices linked yet.
+                    </div>
+                  ` : `
+                    <div class="space-y-2">
+                      ${devices.map(d => {
+                        const isRev = d.status === 'revoked';
+                        const devBusy = state.busyDevice === d.id;
+                        return `
+                          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border" style="border-color: var(--border); background: var(--surface);">
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-2">
+                                <span class="text-[13px] font-medium truncate">${esc(d.deviceName || 'Browser Device')}</span>
+                                <span class="pill ${isRev ? 'status-revoked' : 'status-approved'}">${isRev ? 'Revoked' : 'Active'}</span>
+                              </div>
+                              <div class="text-[11.5px] mt-0.5" style="color: var(--text-soft);">
+                                ${esc(d.platform || 'Web')} · ${esc(d.timezone || 'UTC')} · Last sync ${esc(relativeTime(d.lastSyncAt))}
+                              </div>
+                            </div>
+                            <button class="btn btn-sm ${isRev ? 'btn-good' : 'btn-danger'}"
+                              data-toggle-device="${esc(d.id)}" data-device-order="${esc(o.orderNumber)}" data-restore="${isRev ? '1' : '0'}" ${devBusy ? 'disabled' : ''}>
+                              ${isRev ? 'Restore' : 'Revoke Slot'}
+                            </button>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
+                </div>
+
+                <div>
+                  <div class="text-[11.5px] font-semibold uppercase tracking-wider mb-2" style="color: var(--text-soft);">Quick Etsy Reply Templates</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button class="btn btn-sm" data-copy-reply="${esc(approvedMsg)}" data-copy-label="Approval reply">${ICONS.copy} Approval Reply</button>
+                    <button class="btn btn-sm" data-copy-reply="${esc(flaggedMsg)}" data-copy-label="Flagged review reply">${ICONS.copy} Flagged Reply</button>
+                    <button class="btn btn-sm" data-copy-reply="${esc(deniedMsg)}" data-copy-label="Denied reply">${ICONS.copy} Denied Reply</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
+                <button class="btn btn-sm btn-danger" id="btn-prompt-delete-order">${ICONS.trash} Delete Order</button>
+                <button class="btn btn-sm" data-close-modal="detail">Done</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSqlModal() {
+        if (state.modal !== 'sql') return '';
+        return `
+          <div class="modal-backdrop" data-close-modal="modal">
+            <div class="modal-panel max-w-[700px] p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+                <div>
+                  <h2 class="text-[17px] font-semibold tracking-tight">One-Time Neon SQL Setup</h2>
+                  <p class="text-[12.5px] mt-0.5" style="color: var(--text-muted);">Adds secure passkey-gated admin RPC functions to your existing Neon database.</p>
+                </div>
+                <button class="btn btn-sm" data-close-modal="modal" aria-label="Close">${ICONS.x}</button>
+              </div>
+
+              <div class="py-4 space-y-4">
+                <ol class="text-[13px] space-y-1.5 list-decimal pl-5" style="color: var(--text-muted);">
+                  <li>Open your <strong>Neon Console → SQL Editor</strong>.</li>
+                  <li>Click <strong>Copy SQL</strong> below and paste it into the editor.</li>
+                  <li>Scroll to the bottom 3 lines, uncomment them, replace <code class="mono">YOUR_STRONG_PASSKEY_HERE</code> with your private password, and click <strong>Run</strong>.</li>
+                  <li>Sign in here with that same passkey. Only its SHA-256 hash is stored in Neon.</li>
+                </ol>
+
+                <div class="relative">
+                  <button class="btn btn-sm btn-primary absolute top-3 right-3" id="btn-copy-sql">${ICONS.copy} Copy SQL</button>
+                  <pre class="sql-box">${esc(SQL_MIGRATION)}</pre>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t flex justify-end" style="border-color: var(--border);">
+                <button class="btn btn-sm" data-close-modal="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAddOrderModal() {
+        if (state.modal !== 'add_order') return '';
+        const f = state.addForm;
+        return `
+          <div class="modal-backdrop" data-close-modal="modal">
+            <div class="modal-panel max-w-[460px] p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+                <div>
+                  <h2 class="text-[17px] font-semibold tracking-tight">Add / Pre-Approve Order</h2>
+                  <p class="text-[12.5px] mt-0.5" style="color: var(--text-muted);">Pre-authorize an Etsy buyer before they even open Cloud Sync.</p>
+                </div>
+                <button class="btn btn-sm" data-close-modal="modal" aria-label="Close">${ICONS.x}</button>
+              </div>
+
+              <form id="add-order-form" class="py-4 space-y-3.5">
+                <div>
+                  <label for="add-order-num" class="block text-[12px] font-medium mb-1" style="color: var(--text-muted);">Etsy Order Number *</label>
+                  <input id="add-order-num" type="text" class="input mono" placeholder="3849201456" value="${esc(f.orderNumber)}" required />
+                </div>
+                <div>
+                  <label for="add-order-email" class="block text-[12px] font-medium mb-1" style="color: var(--text-muted);">Buyer Email (optional)</label>
+                  <input id="add-order-email" type="email" class="input" placeholder="buyer@example.com" value="${esc(f.buyerEmail)}" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="add-order-status" class="block text-[12px] font-medium mb-1" style="color: var(--text-muted);">Initial Status</label>
+                    <select id="add-order-status" class="input">
+                      <option value="approved" ${f.status === 'approved' ? 'selected' : ''}>Approved</option>
+                      <option value="pending" ${f.status === 'pending' ? 'selected' : ''}>Pending</option>
+                      <option value="rejected" ${f.status === 'rejected' ? 'selected' : ''}>Denied</option>
+                      <option value="revoked" ${f.status === 'revoked' ? 'selected' : ''}>Revoked</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="add-order-max" class="block text-[12px] font-medium mb-1" style="color: var(--text-muted);">Max Devices</label>
+                    <input id="add-order-max" type="number" min="1" max="20" class="input mono" value="${esc(f.maxDevices)}" />
+                  </div>
+                </div>
+                <div>
+                  <label for="add-order-reason" class="block text-[12px] font-medium mb-1" style="color: var(--text-muted);">Note (optional)</label>
+                  <input id="add-order-reason" type="text" class="input" placeholder="Pre-approved after Etsy order check" value="${esc(f.reason)}" />
+                </div>
+
+                <div class="pt-3 flex justify-end gap-2">
+                  <button type="button" class="btn btn-sm" data-close-modal="modal">Cancel</button>
+                  <button type="submit" class="btn btn-sm btn-primary">Save Order</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettingsModal() {
+        if (state.modal !== 'settings') return '';
+        return `
+          <div class="modal-backdrop" data-close-modal="modal">
+            <div class="modal-panel max-w-[500px] p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+                <div>
+                  <h2 class="text-[17px] font-semibold tracking-tight">Admin Settings</h2>
+                  <p class="text-[12.5px] mt-0.5" style="color: var(--text-muted);">Connection, auto-refresh, and passkey security.</p>
+                </div>
+                <button class="btn btn-sm" data-close-modal="modal" aria-label="Close">${ICONS.x}</button>
+              </div>
+
+              <div class="py-4 space-y-5">
+                <div class="space-y-2">
+                  <label for="settings-api" class="block text-[12px] font-medium" style="color: var(--text-muted);">Neon Data API Endpoint</label>
+                  <div class="flex gap-2">
+                    <input id="settings-api" type="url" class="input text-[12px] mono" value="${esc(state.settingsApiBase)}" />
+                    <button class="btn btn-sm" id="btn-save-api">Save</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[12px] font-medium mb-2" style="color: var(--text-muted);">Auto-Refresh Queue (Live Mode)</div>
+                  <div class="seg-bar">
+                    ${[0, 30, 60].map(sec => `
+                      <button class="seg-btn ${state.autoRefreshSec === sec ? 'active' : ''}" data-autorefresh="${sec}">
+                        ${sec === 0 ? 'Off' : sec + 's'}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t space-y-3" style="border-color: var(--border);">
+                  <div class="text-[12.5px] font-semibold">Rotate Admin Passkey</div>
+                  <form id="change-key-form" class="space-y-2.5">
+                    <input id="key-current" type="password" class="input text-[13px]" placeholder="Current passkey" value="${esc(state.keyForm.currentKey)}" />
+                    <input id="key-new" type="password" class="input text-[13px]" placeholder="New passkey (min 8 chars)" value="${esc(state.keyForm.newKey)}" />
+                    <input id="key-confirm" type="password" class="input text-[13px]" placeholder="Confirm new passkey" value="${esc(state.keyForm.confirmKey)}" />
+                    <button type="submit" class="btn btn-sm btn-primary" ${state.mode !== 'live' ? 'disabled' : ''}>Update Passkey</button>
+                  </form>
+                </div>
+
+                <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
+                  <button class="btn btn-sm" id="btn-export-modal">${ICONS.download} Export Filtered CSV</button>
+                  <button class="btn btn-sm" data-close-modal="modal">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDeleteConfirmModal() {
+        if (state.modal !== 'confirm_delete' || !state.confirmDeleteOrderNum) return '';
+        return `
+          <div class="modal-backdrop" data-close-modal="modal">
+            <div class="modal-panel max-w-[400px] p-5 sm:p-6">
+              <h2 class="text-[17px] font-semibold tracking-tight mb-1.5">Delete Order #${esc(state.confirmDeleteOrderNum)}?</h2>
+              <p class="text-[13px] mb-5" style="color: var(--text-muted);">
+                This permanently removes the order, all registered devices, and its cloud sync snapshot. This cannot be undone.
+              </p>
+              <div class="flex justify-end gap-2">
+                <button class="btn btn-sm" data-close-modal="modal">Cancel</button>
+                <button class="btn btn-sm btn-danger" id="btn-confirm-delete">${ICONS.trash} Permanently Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const app = document.getElementById('app');
+        if (!app) return;
+
+        const searchEl = document.getElementById('search-input');
+        const hadSearchFocus = searchEl && document.activeElement === searchEl;
+        const selStart = hadSearchFocus ? searchEl.selectionStart : null;
+
+        app.innerHTML =
+          (state.mode === 'signed_out' ? renderLogin() : renderDashboard()) +
+          renderOrderDetailModal() +
+          renderSqlModal() +
+          renderAddOrderModal() +
+          renderSettingsModal() +
+          renderDeleteConfirmModal();
+
+        bindEvents();
+
+        if (hadSearchFocus) {
+          const nextSearch = document.getElementById('search-input');
+          if (nextSearch) {
+            nextSearch.focus();
+            try { nextSearch.setSelectionRange(selStart, selStart); } catch (_) {}
+          }
+        }
+      }
+
+      function bindEvents() {
+        const $ = id => document.getElementById(id);
+
+        if ($('btn-theme-toggle')) $('btn-theme-toggle').addEventListener('click', toggleTheme);
+        if ($('btn-open-sql')) $('btn-open-sql').addEventListener('click', () => { state.modal = 'sql'; render(); });
+        if ($('btn-enter-demo')) $('btn-enter-demo').addEventListener('click', enterDemoMode);
+        if ($('btn-switch-live')) $('btn-switch-live').addEventListener('click', signOut);
+        if ($('btn-sign-out')) $('btn-sign-out').addEventListener('click', signOut);
+        if ($('btn-toggle-alerts')) $('btn-toggle-alerts').addEventListener('click', toggleAlerts);
+        if ($('btn-review-pending')) $('btn-review-pending').addEventListener('click', () => { state.filterStatus = (state.stats.pending || 0) > 0 ? 'pending' : 'flagged_shared'; render(); });
+        if ($('btn-refresh')) $('btn-refresh').addEventListener('click', () => refreshOrders(false));
+        if ($('btn-open-add')) $('btn-open-add').addEventListener('click', () => { state.modal = 'add_order'; render(); });
+        if ($('btn-open-settings')) $('btn-open-settings').addEventListener('click', () => { state.settingsApiBase = state.apiBase; state.modal = 'settings'; render(); });
+        if ($('btn-export')) $('btn-export').addEventListener('click', exportOrdersCsv);
+        if ($('btn-export-modal')) $('btn-export-modal').addEventListener('click', exportOrdersCsv);
+        if ($('btn-copy-sql')) $('btn-copy-sql').addEventListener('click', () => copyText(SQL_MIGRATION, 'SQL migration'));
+
+        if ($('btn-toggle-pass')) {
+          $('btn-toggle-pass').addEventListener('click', () => {
+            const p = $('login-passkey');
+            if (p) state.adminKey = p.value;
+            state.showPasskey = !state.showPasskey;
+            render();
+          });
+        }
+
+        if ($('chk-remember')) {
+          $('chk-remember').addEventListener('change', e => {
+            state.rememberKey = e.target.checked;
+            safeSet(STORAGE_KEY_REMEMBER, state.rememberKey ? '1' : '0');
+            if (!state.rememberKey) safeRemove(STORAGE_KEY_PASS);
+          });
+        }
+
+        if ($('login-form')) $('login-form').addEventListener('submit', signInLive);
+        if ($('login-passkey')) $('login-passkey').addEventListener('input', e => { state.adminKey = e.target.value; });
+        if ($('login-apibase')) $('login-apibase').addEventListener('input', e => { state.apiBase = e.target.value; });
+        if ($('login-bearer')) $('login-bearer').addEventListener('input', e => { state.bearerToken = e.target.value; });
+
+        if ($('search-input')) {
+          $('search-input').addEventListener('input', e => {
+            state.search = e.target.value;
+            render();
+          });
+        }
+
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filterStatus = btn.getAttribute('data-filter');
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-autorefresh]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            configureAutoRefresh(Number(btn.getAttribute('data-autorefresh')) || 0);
+          });
+        });
+
+        document.querySelectorAll('[data-stop-row]').forEach(el => {
+          el.addEventListener('click', e => e.stopPropagation());
+        });
+
+        document.querySelectorAll('[data-open-order]').forEach(el => {
+          el.addEventListener('click', e => {
+            if (e.target.closest('[data-action]')) return;
+            openOrderDetail(el.getAttribute('data-open-order'));
+          });
+        });
+
+        document.querySelectorAll('[data-action]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const orderNum = btn.getAttribute('data-order');
+            const action = btn.getAttribute('data-action');
+            updateOrderStatus(orderNum, action);
+          });
+        });
+
+        document.querySelectorAll('[data-detail-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-detail-action');
+            const maxEl = $('detail-max-devices');
+            const notesEl = $('detail-notes');
+            const maxDev = maxEl ? Number(maxEl.value) : state.detailMaxDevices;
+            const reason = notesEl ? notesEl.value : state.detailNotes;
+            updateOrderStatus(state.selectedOrderNum, action, { maxDevices: maxDev, reason });
+          });
+        });
+
+        if ($('btn-save-detail-meta')) {
+          $('btn-save-detail-meta').addEventListener('click', () => {
+            const o = state.orders.find(x => x.orderNumber === state.selectedOrderNum);
+            if (!o) return;
+            const maxEl = $('detail-max-devices');
+            const notesEl = $('detail-notes');
+            state.detailMaxDevices = maxEl ? Number(maxEl.value) : o.maxDevices;
+            state.detailNotes = notesEl ? notesEl.value : '';
+            updateOrderStatus(o.orderNumber, o.status, { maxDevices: state.detailMaxDevices, reason: state.detailNotes });
+          });
+        }
+
+        document.querySelectorAll('[data-toggle-device]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleDevice(
+              btn.getAttribute('data-toggle-device'),
+              btn.getAttribute('data-device-order'),
+              btn.getAttribute('data-restore') === '1'
+            );
+          });
+        });
+
+        document.querySelectorAll('[data-copy-reply]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyText(btn.getAttribute('data-copy-reply'), btn.getAttribute('data-copy-label'));
+          });
+        });
+
+        if ($('btn-prompt-delete-order')) {
+          $('btn-prompt-delete-order').addEventListener('click', () => {
+            state.confirmDeleteOrderNum = state.selectedOrderNum;
+            state.modal = 'confirm_delete';
+            render();
+          });
+        }
+
+        if ($('btn-confirm-delete')) $('btn-confirm-delete').addEventListener('click', confirmDeleteOrder);
+
+        if ($('add-order-form')) {
+          $('add-order-form').addEventListener('submit', submitAddOrder);
+          $('add-order-num').addEventListener('input', e => { state.addForm.orderNumber = e.target.value; });
+          $('add-order-email').addEventListener('input', e => { state.addForm.buyerEmail = e.target.value; });
+          $('add-order-status').addEventListener('change', e => { state.addForm.status = e.target.value; });
+          $('add-order-max').addEventListener('input', e => { state.addForm.maxDevices = e.target.value; });
+          $('add-order-reason').addEventListener('input', e => { state.addForm.reason = e.target.value; });
+        }
+
+        if ($('btn-save-api')) {
+          $('btn-save-api').addEventListener('click', () => {
+            const val = ($('settings-api') ? $('settings-api').value : '').trim().replace(/\/+$/, '');
+            if (!val.startsWith('https://')) {
+              showToast('Endpoint must start with https://', 'error');
+              return;
+            }
+            state.apiBase = val;
+            state.settingsApiBase = val;
+            safeSet(STORAGE_KEY_API, val);
+            showToast('API endpoint updated', 'good');
+          });
+        }
+
+        if ($('change-key-form')) {
+          $('change-key-form').addEventListener('submit', submitChangeKey);
+          $('key-current').addEventListener('input', e => { state.keyForm.currentKey = e.target.value; });
+          $('key-new').addEventListener('input', e => { state.keyForm.newKey = e.target.value; });
+          $('key-confirm').addEventListener('input', e => { state.keyForm.confirmKey = e.target.value; });
+        }
+
+        document.querySelectorAll('[data-close-modal]').forEach(el => {
+          el.addEventListener('click', e => {
+            if (e.target !== el) return;
+            const kind = el.getAttribute('data-close-modal');
+            if (kind === 'detail') state.selectedOrderNum = null;
+            else state.modal = null;
+            render();
+          });
+        });
+      }
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (state.modal) { state.modal = null; render(); }
+          else if (state.selectedOrderNum) { state.selectedOrderNum = null; render(); }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
